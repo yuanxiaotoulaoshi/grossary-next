@@ -4,7 +4,14 @@ import { useInfiniteScroll } from '../../hooks/useInfiniteScroll';
 import { usePagination } from '@/hooks/usePagination';
 import { FavoriteItem } from '@/types/favoriteItem';
 
-export default function useCollect(){
+interface UseCollectOpts {
+  initialFavorites?: FavoriteItem[];
+//   initialIsLastPage?: boolean;
+}
+
+export default function useCollect(opts?: UseCollectOpts){
+    const initialFavorites = opts?.initialFavorites ?? [];
+    // const initialIsLastPage = opts?.initialIsLastPage ?? false;
     const [favorites,setFavorites] = useState<FavoriteItem[]>([]);
     const [currentAudio, setCurrentAudio] = useState<string>('');
 
@@ -35,11 +42,18 @@ export default function useCollect(){
 
     useEffect(()=>{
         reset()
-        fetchCollect(true);
+        console.log("initialFavoritessss",initialFavorites)
+        if (initialFavorites && initialFavorites.length > 0) {
+            setFavorites(initialFavorites);
+            checkIfLastPage(initialFavorites.length)
+        } else{
+            fetchCollect(true);
+        }
     },[])
 
     useEffect(()=>{
         if (pageIndex === 1) return;
+        console.log("pageIndex",pageIndex)
         fetchCollect(false);
     },[pageIndex])
 
@@ -91,17 +105,22 @@ export default function useCollect(){
 
     // request collection list
     const fetchCollect = (reset = false) => {
+        console.log('fetchCollect')
         setIsLoading(true);
+        const params = {
+            pageIndex: reset ? 1 : pageIndex,
+            pageSize: PAGE_SIZE,
+        }
         request({
             method: 'GET',
-            params:{
-                pageIndex: reset ? 1 : pageIndex,
-                pageSize: PAGE_SIZE,
-            },
             url: '/listen/favorites',
-        }).then((res) => {
-            setFavorites(reset ? res : [...favorites, ...res]);
+            params,
+        }).then((res: FavoriteItem[]) => {
+            // setFavorites(reset ? res : [...favorites, ...res]);
+            setFavorites((prev) => (reset ? res : [...prev, ...res]));
             checkIfLastPage(res.length);
+            setIsLoading(false);
+        }).catch((err)=>{
             setIsLoading(false);
         });
     };
@@ -121,6 +140,7 @@ export default function useCollect(){
             }
         }).then((res) => {
             console.log('resss',res)
+            setFavorites((prev) => prev.filter((f) => f._id !== listenId));
             setShowCancel(false);
         }).catch(err=>{
             console.log("err",err)

@@ -1,47 +1,20 @@
-'use client';
-import CollectUI from './CollectUI';
-import useCollect from './useCollect';
+import {serverApi} from '@/services/serverApi';
+import CollectContainer from './CollectContainer';
+const PAGE_SIZE = 10;
 
-export default function CollectContainer(){
-    const {
-        listRef,
-        favorites,
-        currentAudio,
-        isLoading,
-        isLastPage,
-        showCancel,
-        loadMoreRef,
-        selectedId,
-        currentMetadata,
-        selectedText,
-        showForm,
-        playAudio,
-        formatDate,
-        handleDelete,
-        setShowCancel,
-        cancelCollect,
-        setShowForm,
-    } = useCollect();
-
-    return (
-        <CollectUI
-            listRef={listRef}
-            favorites={favorites}
-            currentAudio={currentAudio}
-            isLoading={isLoading}
-            isLastPage={isLastPage}
-            showCancel={showCancel}
-            loadMoreRef={loadMoreRef}
-            selectedId={selectedId}
-            currentMetadata={currentMetadata}
-            selectedText={selectedText}
-            showForm={showForm}
-            playAudio={playAudio}
-            formatDate={formatDate}
-            handleDelete={handleDelete}
-            setShowCancel={setShowCancel}
-            cancelCollect={cancelCollect}
-            setShowForm={setShowForm}
-        />
-    )
+export default async function Page(){
+    try{
+        const res = await serverApi(
+            '/listen/favorites', 
+            {params: { pageIndex: 1, pageSize: 10 }}
+        );
+        const initialFavorites = Array.isArray(res) ? res : [];
+        const initialIsLastPage = (Array.isArray(initialFavorites) && initialFavorites.length < PAGE_SIZE) || false;
+        return (
+            <CollectContainer initialFavorites={initialFavorites} initialIsLastPage={initialIsLastPage} />
+        );
+    }catch (err) {
+        console.error('Error fetching initial favorites on server:', err);
+        return <CollectContainer initialFavorites={[]} initialIsLastPage={true} />;
+    }
 }
