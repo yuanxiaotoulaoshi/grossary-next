@@ -1,0 +1,15 @@
+/* 主题扩展示例 */
+:root.theme-blue {
+  --color-brand: #3b82f6;
+  --color-brand-hover: #2563eb;
+}
+
+:root.theme-green {
+  --color-brand: #22c55e;
+  --color-brand-hover: #16a34a;
+}
+
+:root.theme-purple {
+  --color-brand: #a855f7;
+  --color-brand-hover: #9333ea;
+}

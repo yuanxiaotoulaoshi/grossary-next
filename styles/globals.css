@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* 自定义主题颜色 */
+@theme {
+  /* 背景色 */
+  --color-bg: #FFFFFF;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-card: #f9fafb;
+  --color-bg-hover: #e5e7eb;
+  
+  /* 文本色 */
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  
+  /* 品牌色 */
+  --color-brand: rgb(52, 152, 166);
+  --color-brand-hover: rgb(32, 132, 146);
+  
+  /* 边框色 */
+  --color-border: #e5e7eb;
+}
+
+/* 全局变量 */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* 深色模式自定义颜色（可选） */
+.dark {
+  --color-bg: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-text: #FFFFFF;
+  --color-text-muted: #94a3b8;
+  --color-brand: rgb(77, 208, 225);
+  --color-brand-hover: rgb(56, 189, 248);
+  --color-border: #334155;
+  --color-bg-card: #1e293b;
+  --color-bg-hover: #334155;
+}
+
+/* 全局样式 */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  transition: colors 200ms;
+}
